@@ -520,3 +520,25 @@
 
     init();
 })();
+
+// A cold load can shift the calendar after the browser jumps to the fragment.
+if (location.hash === '#directions') {
+    const target = document.getElementById('directions');
+    let moved = false;
+    const cancel = () => { moved = true; };
+    for (const type of ['touchstart', 'wheel', 'pointerdown', 'keydown']) {
+        window.addEventListener(type, cancel, { once: true, passive: true });
+    }
+    function alignDirections() {
+        if (moved || !target || location.hash !== '#directions') return;
+        const box = target.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > innerHeight) {
+            target.scrollIntoView({ behavior: 'instant', block: 'center' });
+        }
+    }
+    window.addEventListener('load', () => {
+        requestAnimationFrame(alignDirections);
+        document.fonts?.ready.then(alignDirections);
+    }, { once: true });
+    document.getElementById('loadingScreen')?.addEventListener('transitionend', alignDirections, { once: true });
+}

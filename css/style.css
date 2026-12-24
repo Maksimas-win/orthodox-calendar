@@ -1355,3 +1355,18 @@ button.calendar-day:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
 }
+
+/* The directions link must stay visible inside a narrow calendar. */
+.parish-directions { box-sizing: border-box; max-width: min(39rem, 100%); overflow-wrap: anywhere; }
+.parish-directions a { box-sizing: border-box; min-height: 48px; align-content: center; }
+@media screen and (max-width: 700px) {
+  .calendar-container { padding-inline: clamp(8px, 3vw, 18px); min-width: 0; }
+  .calendar-weekdays, .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+  .weekday-label { min-width: 0; padding: 8px 0; font-size: clamp(.7rem, 3.2vw, .92rem); letter-spacing: 0; }
+  .calendar-day { min-width: 0; }
+  .calendar-day .day-tooltip { min-width: 0; width: min(58vw, 220px); white-space: normal; overflow-wrap: anywhere; }
+  .calendar-day:nth-child(7n+1) .day-tooltip, .calendar-day:nth-child(7n+2) .day-tooltip,
+  .calendar-day:nth-child(7n+3) .day-tooltip { left: 0; right: auto; transform: translateY(-6px); }
+  .calendar-day:nth-child(7n+5) .day-tooltip, .calendar-day:nth-child(7n+6) .day-tooltip,
+  .calendar-day:nth-child(7n) .day-tooltip { right: 0; left: auto; transform: translateY(-6px); }
+}
