@@ -380,6 +380,33 @@ section[id] { scroll-margin-top: 16px; }
 }
 .back-flip-hint { margin-top: 12px; align-self: center; }
 
+/* Проезд к храму */
+.parish-directions {
+    max-width: 39rem;
+    margin: 1.25rem auto;
+    padding: .8rem 1rem;
+    border: 1px solid var(--gold, #b9935a);
+    border-radius: .75rem;
+    text-align: center;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    scroll-margin-top: 5rem;
+}
+.parish-directions a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: .125rem .75rem;
+    padding: .3rem 0;
+    color: inherit;
+    text-underline-offset: .2em;
+}
+.parish-directions a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.parish-directions a:hover { text-decoration: underline; }
+.parish-directions a span:first-child { text-decoration: underline; text-underline-offset: .2em; }
+.parish-directions a span:last-child { font-variant-numeric: tabular-nums; }
+
 /* ---------- Орнамент ---------- */
 
 .ornament {
